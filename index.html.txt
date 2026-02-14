@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aïda ❤️ Will You Be My Valentine?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Montserrat:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cat-frame {
+    display: inline-block;
+    border: 5px solid #fff;
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  .cat-frame img {
+    width: 200px;
+    height: auto;
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 3rem;
+    color: #fff;
+    margin: 20px 0 40px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  }
+
+  button {
+    font-size: 1.5rem;
+    padding: 20px 40px;
+    margin: 20px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yes {
+    background-color: #fff;
+    color: #ff6b81;
+  }
+
+  #no {
+    background-color: #ff6b81;
+    color: #fff;
+    position: relative;
+  }
+
+  .balloon {
+    position: absolute;
+    width: 40px;
+    height: 60px;
+    background-color: #ff6b81;
+    border-radius: 50% 50% 50% 50%;
+    animation: float 7s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-600px); opacity: 0.7; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Cat image -->
+<div class="cat-frame">
+  <img src="https://i.imgur.com/OYb5UoH.png" alt="Cute cat drawing">
+</div>
+
+<!-- Main Question -->
+<h1>Aïda, will you be my Valentine? ❤️</h1>
+
+<!-- Buttons -->
+<button id="yes">Yes</button>
+<button id="no">No</button>
+
+<script>
+const yesButton = document.getElementById("yes");
+const noButton = document.getElementById("no");
+
+// Make "No" button move when hovered
+noButton.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+  noButton.style.position = 'absolute';
+  noButton.style.left = x + 'px';
+  noButton.style.top = y + 'px';
+});
+
+// Yes button click
+yesButton.addEventListener("click", () => {
+  alert("Happy Valentine's Day my love. Every video call, every message with you makes me realize I want to spend my life with you. I choose you every day and I'm so grateful to have you in my life ❤️");
+});
+
+// Floating balloons
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.style.left = Math.random() * window.innerWidth + "px";
+  balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+  balloon.style.width = 30 + Math.random() * 30 + "px";
+  balloon.style.height = 40 + Math.random() * 40 + "px";
+  balloon.style.animationDuration = 5 + Math.random() * 5 + "s";
+  document.body.appendChild(balloon);
+
+  setTimeout(() => {
+    balloon.remove();
+  }, 10000);
+}
+
+// Create balloons continuously
+setInterval(createBalloon, 500);
+
+</script>
+</body>
+</html>
